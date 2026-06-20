@@ -1,0 +1,1141 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Processes - Interactive Biology Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .header-font {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Heart pulse animation */
+        @keyframes customPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-heart-pulse {
+            animation: customPulse 1.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-emerald-600 rounded-xl text-white">
+                        <i data-lucide="dna" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-600 tracking-wider uppercase">Class X Biology</span>
+                        <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Life Processes</h1>
+                    </div>
+                </div>
+                <!-- Controls / Stats -->
+                <div class="flex items-center space-x-4">
+                    <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
+                        <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Full Chapter Coverage
+                    </span>
+                    <button onclick="resetLearningProgress()" class="text-xs text-slate-500 hover:text-slate-800 underline transition">
+                        Reset Progress
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container Layout -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full flex flex-col lg:flex-row gap-8">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="lg:w-64 flex-shrink-0">
+            <div class="sticky top-24 space-y-2">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest px-3 mb-3">Core Units</p>
+                
+                <button onclick="switchTab('overview')" id="btn-overview" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-600 text-white shadow-md shadow-emerald-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>0. Overview</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="switchTab('nutrition')" id="btn-nutrition" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="apple" class="w-4 h-4 text-amber-500"></i>
+                        <span>1. Nutrition</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                </button>
+
+                <button onclick="switchTab('respiration')" id="btn-respiration" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="wind" class="w-4 h-4 text-cyan-500"></i>
+                        <span>2. Respiration</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                </button>
+
+                <button onclick="switchTab('transportation')" id="btn-transportation" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="heart" class="w-4 h-4 text-red-500"></i>
+                        <span>3. Transportation</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                </button>
+
+                <button onclick="switchTab('excretion')" id="btn-excretion" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="droplet" class="w-4 h-4 text-indigo-500"></i>
+                        <span>4. Excretion</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                </button>
+
+                <div class="pt-6 border-t border-slate-200 mt-6"></div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest px-3 mb-3">Self Study Tools</p>
+
+                <button onclick="switchTab('quiz')" id="btn-quiz" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="award" class="w-4 h-4 text-purple-500"></i>
+                        <span>Practice Quiz</span>
+                    </div>
+                    <span id="quiz-badge" class="hidden text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-bold">Done</span>
+                </button>
+
+                <button onclick="switchTab('glossary')" id="btn-glossary" class="tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-teal-500"></i>
+                        <span>Master Glossary</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="flex-grow bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+            
+            <!-- SECTION 0: OVERVIEW -->
+            <section id="sec-overview" class="tab-content space-y-8">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        Introduction
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight header-font">Introduction to Life Processes</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Every single living organism, from a simple microscopic single-celled Amoeba to highly complex multicellular organisms like human beings, must constantly perform fundamental maintenance actions to protect their organic machinery from physical disintegration and cellular collapse.
+                    </p>
+                </div>
+
+                <!-- Definition Banner -->
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-10">
+                        <i data-lucide="dna" class="w-48 h-48"></i>
+                    </div>
+                    <span class="text-xs uppercase font-bold tracking-widest opacity-80">Universal Core Definition</span>
+                    <h3 class="text-xl sm:text-2xl font-bold mt-1 mb-3">What are Life Processes?</h3>
+                    <p class="text-emerald-50 leading-relaxed text-base sm:text-lg">
+                        "The absolute, basic, and essential biological functions performed continuously by living organisms to sustain, repair, and maintain their physical structure and system on Earth are called <strong>Life Processes</strong>."
+                    </p>
+                </div>
+
+                <!-- The Four Pillars -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">The Four Pillars of Biological Survival</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="border border-slate-200 hover:border-amber-300 rounded-2xl p-5 hover:bg-amber-50/20 transition cursor-pointer" onclick="switchTab('nutrition')">
+                            <div class="p-3 bg-amber-500 text-white rounded-xl w-fit mb-4">
+                                <i data-lucide="apple" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg">1. Nutrition</h4>
+                            <p class="text-slate-500 text-sm mt-1">Acquiring external food resources and converting them into metabolic energy, cellular building materials, and cellular repair factors.</p>
+                        </div>
+
+                        <div class="border border-slate-200 hover:border-cyan-300 rounded-2xl p-5 hover:bg-cyan-50/20 transition cursor-pointer" onclick="switchTab('respiration')">
+                            <div class="p-3 bg-cyan-500 text-white rounded-xl w-fit mb-4">
+                                <i data-lucide="wind" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg">2. Respiration</h4>
+                            <p class="text-slate-500 text-sm mt-1">The biochemical breakdown of organic compounds (like glucose) within cells to release clean ATP energy for physiological work.</p>
+                        </div>
+
+                        <div class="border border-slate-200 hover:border-red-300 rounded-2xl p-5 hover:bg-red-50/20 transition cursor-pointer" onclick="switchTab('transportation')">
+                            <div class="p-3 bg-red-500 text-white rounded-xl w-fit mb-4">
+                                <i data-lucide="heart" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg">3. Transportation</h4>
+                            <p class="text-slate-500 text-sm mt-1">The critical distribution system carrying oxygen, food, water, and endocrine signals to all tissues and returning wastes for discharge.</p>
+                        </div>
+
+                        <div class="border border-slate-200 hover:border-indigo-300 rounded-2xl p-5 hover:bg-indigo-50/20 transition cursor-pointer" onclick="switchTab('excretion')">
+                            <div class="p-3 bg-indigo-500 text-white rounded-xl w-fit mb-4">
+                                <i data-lucide="droplet" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg">4. Excretion</h4>
+                            <p class="text-slate-500 text-sm mt-1">The critical systemic elimination of toxic chemical leftovers and metabolic nitrogenous wastes to protect the blood and homeostasis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkpoint Quick Action -->
+                <div class="bg-slate-100 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2 bg-slate-200 rounded-lg text-slate-600">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Want to test your entry level knowledge?</h4>
+                            <p class="text-slate-500 text-xs">Jump straight into our concept diagnostics at any time.</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('quiz')" class="bg-slate-800 text-white hover:bg-slate-950 px-4 py-2 rounded-xl text-xs font-bold transition">
+                        Launch Quick Quiz
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION 1: NUTRITION -->
+            <section id="sec-nutrition" class="tab-content hidden space-y-8">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Section 1</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 header-font">Nutrition: Energy Synthesis & Digestion</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Living organisms require constant metabolic energy and mineral materials. Nutrition represents the extraction, synthesis, and absorption of these elements.
+                    </p>
+                </div>
+
+                <!-- Theory Cards Split -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-amber-50/30 border border-amber-100 rounded-2xl p-5 space-y-3">
+                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">1.1 Autotrophic Nutrition</span>
+                        <p class="text-slate-700 text-sm">
+                            Organisms synthesize complex, high-energy organic molecules directly from simple inorganic molecules ($CO_2$ and $H_2O$) using sunlight and pigment.
+                        </p>
+                        <div class="bg-white p-3 rounded-xl border border-amber-100 font-mono text-xs text-amber-900 text-center">
+                            <strong>Equation of Photosynthesis:</strong><br>
+                            6CO₂ + 12H₂O ──[Light / Chlorophyll]──> C₆H₁₂O₆ + 6O₂ + 6H₂O
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            <strong>Key Steps of Photosynthesis:</strong><br>
+                            1. Absorption of light photons by active chloroplast chlorophyll.<br>
+                            2. Conversion of light to chemical energy and splitting water ($H_2O$) molecules into oxygen ($O_2$) and hydrogen ($H^+$).<br>
+                            3. Reduction of atmospheric carbon dioxide ($CO_2$) to carbohydrates (glucose).
+                        </p>
+                    </div>
+
+                    <div class="bg-indigo-50/20 border border-indigo-100 rounded-2xl p-5 space-y-3">
+                        <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">1.2 Heterotrophic Nutrition</span>
+                        <p class="text-slate-700 text-sm">
+                            Organisms cannot make food directly and must ingest or absorb organic molecules from external plant or animal sources.
+                        </p>
+                        <ul class="text-xs text-slate-600 space-y-2">
+                            <li><strong>Holozoic:</strong> Solid/complex material intake followed by ingestion, internal enzymatic breakdown, and absorption (e.g., Humans, Amoeba).</li>
+                            <li><strong>Saprophytic:</strong> Feeding on decaying, dead substrates by secreting enzymes externally and absorbing liquified organic solutes (e.g., Fungi, Mold).</li>
+                            <li><strong>Parasitic:</strong> Extracting nutrients directly from a host body without killing it instantly (e.g., Cuscuta/Amarbel, ticks).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Visualizer: Digestive System -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <div class="bg-slate-900 p-4 text-white flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-sm">Interactive Human Digestive System Explorer</h4>
+                            <p class="text-xs text-slate-400">Click a digestive organ path to view local enzymes and biochemical roles</p>
+                        </div>
+                        <i data-lucide="activity" class="w-5 h-5 text-amber-400"></i>
+                    </div>
+
+                    <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        
+                        <!-- Mini Interactive Flow Diagram -->
+                        <div class="md:col-span-5 flex flex-col space-y-2">
+                            <button onclick="inspectOrgan('mouth')" class="organ-btn p-3 rounded-xl border border-slate-200 text-left hover:border-amber-400 hover:bg-amber-50/10 transition flex items-center justify-between" id="ob-mouth">
+                                <span class="font-bold text-xs">1. Mouth / Buccal Cavity</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="inspectOrgan('oesophagus')" class="organ-btn p-3 rounded-xl border border-slate-200 text-left hover:border-amber-400 hover:bg-amber-50/10 transition flex items-center justify-between" id="ob-oesophagus">
+                                <span class="font-bold text-xs">2. Oesophagus (Peristalsis)</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="inspectOrgan('stomach')" class="organ-btn p-3 rounded-xl border border-slate-200 text-left hover:border-amber-400 hover:bg-amber-50/10 transition flex items-center justify-between" id="ob-stomach">
+                                <span class="font-bold text-xs">3. Stomach (Acid digestion)</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="inspectOrgan('liver')" class="organ-btn p-3 rounded-xl border border-slate-200 text-left hover:border-amber-400 hover:bg-amber-50/10 transition flex items-center justify-between" id="ob-liver">
+                                <span class="font-bold text-xs">4. Liver & Bile</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="inspectOrgan('pancreas')" class="organ-btn p-3 rounded-xl border border-slate-200 text-left hover:border-amber-400 hover:bg-amber-50/10 transition flex items-center justify-between" id="ob-pancreas">
+                                <span class="font-bold text-xs">5. Pancreas (Enzymes)</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="inspectOrgan('small-intestine')" class="organ-btn p-3 rounded-xl border border-slate-200 text-left hover:border-amber-400 hover:bg-amber-50/10 transition flex items-center justify-between" id="ob-small-intestine">
+                                <span class="font-bold text-xs">6. Small Intestine (Absorption)</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                        </div>
+
+                        <!-- Data display panel -->
+                        <div class="md:col-span-7 bg-slate-50 rounded-2xl p-5 border border-slate-150 min-h-[300px] flex flex-col justify-between">
+                            <div id="organ-details-box">
+                                <div class="flex items-center space-x-2 text-amber-600 mb-2">
+                                    <i data-lucide="mouse-pointer" class="w-5 h-5 animate-bounce"></i>
+                                    <span class="font-bold text-sm">Interactive Guide Ready</span>
+                                </div>
+                                <h4 class="text-xl font-extrabold text-slate-900 mb-2">Select a digestive component</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Click any of the structural buttons on the left to analyze mechanical actions, chemical enzymes, pH environments, and overall biological roles of the human gastrointestinal tract.
+                                </p>
+                            </div>
+                            
+                            <!-- Key takeaway box inside detailer -->
+                            <div class="mt-4 p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-500">
+                                <span class="font-bold text-slate-700">Exam Note:</span> Villi in the small intestine are richly supplied with blood capillaries to optimize transport of nutrients.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: RESPIRATION -->
+            <section id="sec-respiration" class="tab-content hidden space-y-8">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Section 2</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 header-font">Respiration: Energy Mobilization</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Respiration is a cellular chemical process that releases energy in the form of ATP. Do not confuse it with breathing (gas exchange).
+                    </p>
+                </div>
+
+                <!-- Three pathways interactive block -->
+                <div class="border border-slate-200 rounded-2xl p-6 bg-slate-50/40">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Glucose Cellular Breakdown Pathways</h3>
+                    <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+                        In all living organisms, glucose (6-carbon) is first converted into <strong>Pyruvate</strong> (3-carbon) inside the cytoplasm. Pyruvate then degrades down one of three specific pathways. Click a pathway card below to view details:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Pathway 1 -->
+                        <div onclick="selectPathway('anaerobic-yeast')" class="pathway-card bg-white border border-slate-200 p-5 rounded-2xl cursor-pointer hover:border-cyan-400 hover:shadow-md transition" id="pw-yeast">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded">Anaerobic</span>
+                                <span class="text-xs text-slate-400">Yeast</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Absence of Oxygen</h4>
+                            <p class="text-xs text-slate-500 mt-1">Converts pyruvate into Ethanol and CO₂.</p>
+                            <div class="mt-4 text-xs font-semibold text-cyan-600">Yield: 2 ATP <i data-lucide="arrow-right" class="inline w-3 h-3"></i></div>
+                        </div>
+
+                        <!-- Pathway 2 -->
+                        <div onclick="selectPathway('anaerobic-muscle')" class="pathway-card bg-white border border-slate-200 p-5 rounded-2xl cursor-pointer hover:border-cyan-400 hover:shadow-md transition" id="pw-muscle">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold bg-purple-50 text-purple-700 px-2 py-0.5 rounded">Anaerobic</span>
+                                <span class="text-xs text-slate-400">Muscles</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Lack of Oxygen</h4>
+                            <p class="text-xs text-slate-500 mt-1">Converts pyruvate into Lactic Acid.</p>
+                            <div class="mt-4 text-xs font-semibold text-cyan-600">Yield: 2 ATP <i data-lucide="arrow-right" class="inline w-3 h-3"></i></div>
+                        </div>
+
+                        <!-- Pathway 3 -->
+                        <div onclick="selectPathway('aerobic-mito')" class="pathway-card bg-white border border-slate-200 p-5 rounded-2xl cursor-pointer hover:border-cyan-400 hover:shadow-md transition" id="pw-mito">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">Aerobic</span>
+                                <span class="text-xs text-slate-400">Mitochondria</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Presence of Oxygen</h4>
+                            <p class="text-xs text-slate-500 mt-1">Converts pyruvate into CO₂, H₂O.</p>
+                            <div class="mt-4 text-xs font-semibold text-cyan-600">Yield: 38 ATP <i data-lucide="arrow-right" class="inline w-3 h-3"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Pathway Info Panel -->
+                    <div id="pathway-details" class="mt-6 bg-cyan-950 text-white rounded-2xl p-5 relative overflow-hidden hidden">
+                        <div class="absolute right-0 top-0 opacity-10">
+                            <i data-lucide="wind" class="w-32 h-32"></i>
+                        </div>
+                        <h4 class="font-bold text-base text-cyan-300" id="pw-detail-title">Pathway Selected</h4>
+                        <p class="text-xs text-cyan-100/80 mt-1 leading-relaxed" id="pw-detail-desc">Select a pathway card above to analyze cellular breakdown stoichiometry, site locations, and energy profiles.</p>
+                    </div>
+                </div>
+
+                <!-- Human respiratory system static points -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Alveoli: The Surface of Gas Exchange</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="space-y-3 md:w-2/3">
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Inside human lungs, the bronchial tubes divide repeatedly to form tiny balloon-like structures called <strong>Alveoli</strong>. 
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-500">
+                                <li class="flex items-start space-x-2">
+                                    <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full mt-1.5"></span>
+                                    <span><strong>Massive Surface Area:</strong> If spread flat, the human alveolar surface would cover about 80 square meters.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full mt-1.5"></span>
+                                    <span><strong>Single-Cell Membrane Thinness:</strong> Allows rapid, passive diffusion of $O_2$ into the bloodstream and extraction of $CO_2$.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full mt-1.5"></span>
+                                    <span><strong>Rings of Cartilage:</strong> Note that the Trachea contains cartilaginous rings to keep the windpipe open during mechanical compression.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/3 w-full bg-cyan-100/30 border border-cyan-200 rounded-xl p-4 text-center">
+                            <i data-lucide="activity" class="w-12 h-12 text-cyan-500 mx-auto mb-2 animate-pulse"></i>
+                            <span class="text-xs font-bold text-cyan-800">Respiratory Pigment</span>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">
+                                Humans rely on **Hemoglobin** (contained inside Red Blood Cells) due to its high affinity for oxygen. Diffusion alone would take 3 years to deliver oxygen from your lungs to your toes!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: TRANSPORTATION -->
+            <section id="sec-transportation" class="tab-content hidden space-y-8">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-red-600 uppercase tracking-widest">Section 3</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 header-font">Transportation: Circulation & Translocation</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Biological transportation distributes nutrients, gases, and hormones, while removing metabolic waste.
+                    </p>
+                </div>
+
+                <!-- Heart and Vessel theory tabs -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-red-50/20 border border-red-100 rounded-2xl p-5 space-y-2">
+                        <h4 class="font-bold text-slate-950 text-sm flex items-center gap-2">
+                            <i data-lucide="heart" class="w-4 h-4 text-red-500"></i> The Heart Pump
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            A muscular, four-chambered organ. Upper chambers (Atria) receive blood; lower chambers (Ventricles) pump it out. The 4 chambers prevent oxygenated and deoxygenated blood from mixing, maximizing efficiency.
+                        </p>
+                    </div>
+
+                    <div class="bg-amber-50/20 border border-amber-100 rounded-2xl p-5 space-y-2">
+                        <h4 class="font-bold text-slate-950 text-sm flex items-center gap-2">
+                            <i data-lucide="git-commit" class="w-4 h-4 text-amber-500"></i> Vessel Networks
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            <strong>Arteries</strong> carry blood away from the heart at high pressure (thick, elastic walls). <strong>Veins</strong> return blood back at lower pressure and contain internal <strong>valves</strong> to prevent backflow.
+                        </p>
+                    </div>
+
+                    <div class="bg-indigo-50/20 border border-indigo-100 rounded-2xl p-5 space-y-2">
+                        <h4 class="font-bold text-slate-950 text-sm flex items-center gap-2">
+                            <i data-lucide="arrow-up" class="w-4 h-4 text-indigo-500"></i> Plant Transport
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            <strong>Xylem</strong> moves water/minerals upward using passive transpiration pull. <strong>Phloem</strong> translocates prepared food (sucrose) both upward and downward dynamically using active ATP energy.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Double Circulation Diagram -->
+                <div class="border border-slate-200 rounded-3xl overflow-hidden bg-slate-900 text-white">
+                    <div class="p-4 border-b border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-red-500 uppercase tracking-widest">Interactive Diagram</span>
+                            <h4 class="font-bold text-base">Human Double Circulation Simulator</h4>
+                        </div>
+                        <button onclick="toggleCirculationAnimation()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                            <span id="btn-circ-text">Simulate Blood Flow</span>
+                        </button>
+                    </div>
+
+                    <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- SVG schematic -->
+                        <div class="lg:col-span-6 flex justify-center">
+                            <svg viewBox="0 0 320 320" class="w-full max-w-[280px]">
+                                <!-- Lungs Box -->
+                                <rect x="110" y="20" width="100" height="40" rx="10" fill="#334155" stroke="#475569" stroke-width="2" />
+                                <text x="160" y="45" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">LUNGS (Gas Exchange)</text>
+
+                                <!-- Heart Box (Four Chambers) -->
+                                <rect x="80" y="110" width="160" height="100" rx="15" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+                                <line x1="160" y1="110" x2="160" y2="210" stroke="#475569" stroke-dasharray="2" />
+                                <line x1="80" y1="160" x2="240" y2="160" stroke="#475569" stroke-dasharray="2" />
+
+                                <!-- Chambers text labels -->
+                                <text x="120" y="135" fill="#94a3b8" font-size="8" text-anchor="middle">Right Atrium</text>
+                                <text x="120" y="145" fill="#ef4444" font-size="8" font-weight="bold" text-anchor="middle">(Deox.)</text>
+
+                                <text x="200" y="135" fill="#94a3b8" font-size="8" text-anchor="middle">Left Atrium</text>
+                                <text x="200" y="145" fill="#3b82f6" font-size="8" font-weight="bold" text-anchor="middle">(Ox.)</text>
+
+                                <text x="120" y="185" fill="#94a3b8" font-size="8" text-anchor="middle">Right Ventricle</text>
+                                <text x="200" y="185" fill="#94a3b8" font-size="8" text-anchor="middle">Left Ventricle</text>
+
+                                <!-- Body Organs Box -->
+                                <rect x="110" y="260" width="100" height="40" rx="10" fill="#334155" stroke="#475569" stroke-width="2" />
+                                <text x="160" y="285" fill="#f8fafc" font-size="10" font-weight="bold" text-anchor="middle">BODY TISSUES</text>
+
+                                <!-- Blood Flow Lines -->
+                                <!-- 1. Deox Body to RA -->
+                                <path id="flow-body-to-heart" d="M 110 280 C 40 280, 40 135, 80 135" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5" />
+                                <!-- 2. Deox RV to Lungs -->
+                                <path id="flow-heart-to-lungs" d="M 120 210 C 60 230, 60 40, 110 40" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5" />
+                                <!-- 3. Ox Lungs to LA -->
+                                <path id="flow-lungs-to-heart" d="M 210 40 C 260 40, 260 135, 240 135" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="5" />
+                                <!-- 4. Ox LV to Body -->
+                                <path id="flow-heart-to-body" d="M 200 210 C 260 230, 260 280, 210 280" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="5" />
+                            </svg>
+                        </div>
+
+                        <!-- Explanatory card -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <h4 class="text-lg font-bold text-red-400">Why Double Circulation matters:</h4>
+                            <p class="text-sm text-slate-350 leading-relaxed">
+                                Warm-blooded animals like birds and mammals have high constant metabolic energy needs to regulate their internal temperature. 
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                By separating oxygenated blood (from the lungs) from deoxygenated blood (from cellular tissues), the human circulatory system prevents dilution of oxygen levels. This enables highly efficient cellular respiration to deliver the massive ATP outputs needed for complex survival.
+                            </p>
+                            <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-xs text-slate-300">
+                                <span class="text-red-400 font-bold">Concept Key:</span> Pulmonary circulation covers the loop with lungs, while Systemic circulation covers the loop with tissues.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: EXCRETION -->
+            <section id="sec-excretion" class="tab-content hidden space-y-8">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Section 4</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 header-font">Excretion: Nitrogenous Waste Clearance</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Excretion clears toxic metabolic wastes—mainly urea and uric acid in animals—to preserve homeostasis.
+                    </p>
+                </div>
+
+                <!-- Three steps of Nephron Filtration slider -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+                    <div class="bg-indigo-900 text-white p-4">
+                        <h4 class="font-bold text-sm">The Nephron Filter: Urine Formation Steps</h4>
+                        <p class="text-xs text-indigo-200">Drag or click the slider to examine the kidney's filtration phases</p>
+                    </div>
+
+                    <div class="p-6 space-y-6">
+                        <!-- Custom Range Slider -->
+                        <div class="space-y-2">
+                            <input type="range" id="nephron-range" min="1" max="3" value="1" oninput="updateNephronStep(this.value)" class="w-full accent-indigo-600 cursor-pointer">
+                            <div class="flex justify-between text-xs font-bold text-slate-500">
+                                <span>1. Ultrafiltration</span>
+                                <span>2. Selective Reabsorption</span>
+                                <span>3. Urine Secretion</span>
+                            </div>
+                        </div>
+
+                        <!-- Info Display Panel -->
+                        <div id="nephron-info-panel" class="bg-white p-5 rounded-2xl border border-indigo-150 shadow-sm min-h-[160px] flex flex-col justify-between">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plant Excretion Strategy List -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-950 mb-3">Excretion in Plants</h3>
+                    <p class="text-slate-500 text-xs mb-4">Plants do not possess dynamic kidneys, but instead employ several passive physical strategies:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-650">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                            <span class="font-bold text-indigo-600">Gaseous Wastes:</span>
+                            <p class="mt-1">Oxygen ($O_2$) and carbon dioxide ($CO_2$) are exhaled naturally through stomata and root lenticels via diffusion.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                            <span class="font-bold text-indigo-600">Excess Water:</span>
+                            <p class="mt-1">Released as vapor through the process of transpiration via leaf stomatal cells.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                            <span class="font-bold text-indigo-600">Storage in Leaves:</span>
+                            <p class="mt-1">Solid metabolic wastes accumulate in aging, yellow leaves which eventually fall from the parent plant body.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60">
+                            <span class="font-bold text-indigo-600">Resins & Gums:</span>
+                            <p class="mt-1">Accumulating toxins are securely stored inside dead xylem vessels (heartwood) as gums and sticky resins.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: MASTER GLOSSARY -->
+            <section id="sec-glossary" class="tab-content hidden space-y-6">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-teal-600 uppercase tracking-widest">Master Database</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 header-font">The Ultimate Life Processes Glossary</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Search and inspect all central scientific definitions, key enzymes, and biological terms needed for Class X evaluations.
+                    </p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-4 top-3.5 text-slate-400 w-5 h-5"></i>
+                    <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Type to search terms (e.g., Alveoli, Pepsin, Translocation, Villi)..." class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 focus:bg-white rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition">
+                </div>
+
+                <!-- Glossary Terms Container -->
+                <div id="glossary-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- SECTION 6: INTERACTIVE PRACTICE QUIZ -->
+            <section id="sec-quiz" class="tab-content hidden space-y-8">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Self Assessment</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 header-font">Practice Quiz Station</h2>
+                        <p class="text-xs text-slate-500">Test your mastery with conceptual exam-aligned questions.</p>
+                    </div>
+                    <!-- Stats badge -->
+                    <div class="bg-purple-50 text-purple-800 border border-purple-200 px-4 py-2 rounded-2xl text-center">
+                        <span class="block text-[10px] uppercase font-bold tracking-wider opacity-70">Current Score</span>
+                        <span class="text-xl font-black" id="quiz-score-display">0 / 0</span>
+                    </div>
+                </div>
+
+                <!-- Quiz dynamic container -->
+                <div id="quiz-content" class="space-y-6">
+                    <!-- Quiz Cards populated via JS -->
+                </div>
+
+                <!-- Submit / Control area -->
+                <div class="flex justify-between items-center bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm">Finished all questions?</h4>
+                        <p class="text-slate-500 text-xs">Verify your answers for conceptual feedback.</p>
+                    </div>
+                    <button onclick="gradeQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-md shadow-purple-100">
+                        Submit & Grade Quiz
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="text-xs text-slate-500">&copy; 2026 Interactive Biology Study Suite. Designed for high academic excellence.</p>
+            <p class="text-[10px] text-slate-400">Class X Chapter • Life Processes • Complete Resource Manual & Self Quiz</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic JavaScript -->
+    <script>
+        // Database of organs for Section 1 (Nutrition)
+        const organData = {
+            mouth: {
+                title: "1. Mouth / Buccal Cavity",
+                desc: "The entrance of the alimentary canal. Digestion begins immediately via mechanical breakdown (teeth) and chemical breakdown.",
+                action: "Salivary Glands produce saliva containing the enzyme <strong>Salivary Amylase</strong>. This actively breaks down complex starch (carbohydrates) into simpler maltose sugars. Saliva also lubricates food for smooth transit down the pipe.",
+                note: "pH environment is nearly neutral (around 6.8)."
+            },
+            oesophagus: {
+                title: "2. Oesophagus (Food Pipe)",
+                desc: "A narrow, muscular channel that connects the pharynx directly to the stomach.",
+                action: "No chemical digestion occurs here. Food is driven downward by continuous wave-like contraction and relaxation movements of the muscular walls called <strong>Peristaltic movements</strong>.",
+                note: "Ensures food reaches stomach even when body positions change."
+            },
+            stomach: {
+                title: "3. Stomach (Acid digestion)",
+                desc: "A thick-walled, elastic muscular sac that serves as a temporary reservoir and chemical mixer.",
+                action: "Gastric glands produce <strong>Gastric Juice</strong> containing:<br>• <strong>HCl</strong>: Lowers pH to highly acidic (1.5-2) to activate pepsin and kill ingested pathogens.<br>• <strong>Pepsin</strong>: Active proteolytic enzyme that splits complex proteins into simpler peptones.<br>• <strong>Mucus</strong>: Coats the stomach wall to protect against self-digestion.",
+                note: "Sphincter muscles control food passage into small intestine."
+            },
+            liver: {
+                title: "4. Liver & Bile",
+                desc: "The largest metabolic organ in the body, which secretes accessory digestive fluids.",
+                action: "Produces alkaline <strong>Bile Juice</strong> and bile salts. Bile is stored in the gall bladder and performs two roles:<br>1. Neutralizes stomach acid, making the food alkaline for pancreatic action.<br>2. <strong>Emulsifies Fats</strong> by breaking down large fat particles into tiny globules for easy digestion.",
+                note: "Bile contains no enzymes, but is essential for fat digestion."
+            },
+            pancreas: {
+                title: "5. Pancreas (Enzymes)",
+                desc: "A glandular organ that secretes vital digestive juices into the duodenum.",
+                action: "Produces <strong>Pancreatic Juice</strong> containing:<br>• <strong>Trypsin</strong>: Digests proteins into peptides in alkaline pH.<br>• <strong>Pancreatic Amylase</strong>: Digests complex carbohydrates.<br>• <strong>Lipase</strong>: Chemically breaks down emulsified fats into fatty acids and glycerol.",
+                note: "The pancreas is both an endocrine and an exocrine gland."
+            },
+            "small-intestine": {
+                title: "6. Small Intestine (Absorption)",
+                desc: "The longest portion of the gut. This is the master terminal of digestion and absorption.",
+                action: "Complete digestion of carbohydrates, proteins, and fats happens here via intestinal juice. <strong>Villi</strong> (finger-like wall protrusions) maximize the absorption surface area and transfer nutrients into capillaries.",
+                note: "Remaining undigested material passes to the large intestine."
+            }
+        };
+
+        // Database of Respiration pathways for Section 2
+        const respirationData = {
+            "anaerobic-yeast": {
+                title: "Absence of Oxygen (Anaerobic / Yeast)",
+                desc: "This pathway is used by microorganisms like Yeast during anaerobic fermentation. Pyruvate undergoes conversion in the cytoplasm without using oxygen.<br><br><strong>Products:</strong> Ethanol ($C_2H_5OH$) + Carbon Dioxide ($CO_2$) + Energy (2 ATP).",
+                site: "Location: Cytoplasm only."
+            },
+            "anaerobic-muscle": {
+                title: "Lack of Oxygen (Anaerobic / Human Muscle Cells)",
+                desc: "This pathway is used by human skeletal muscle cells during vigorous physical exertion. Oxygen supply falls short of immediate metabolic demands. To sustain activity, muscle tissue temporarily converts pyruvate anaerobically.<br><br><strong>Products:</strong> Lactic Acid (3-carbon molecule) + Energy (2 ATP).",
+                site: "Note: Accumulation of Lactic Acid leads to physical muscle fatigue and painful cramps."
+            },
+            "aerobic-mito": {
+                title: "Presence of Oxygen (Aerobic / Mitochondria)",
+                desc: "The most efficient pathway used by complex life. Pyruvate enters the cell's energy powerhouse, utilizing oxygen to completely break down organic bonds.<br><br><strong>Products:</strong> Carbon Dioxide ($CO_2$) + Water ($H_2O$) + High Energy (approx. 38 ATP).",
+                site: "Location: Mitochondria. This yields nearly 19 times more energy than anaerobic pathways."
+            }
+        };
+
+        // Database of Nephron steps for Section 4
+        const nephronData = {
+            1: {
+                title: "Step 1: Ultrafiltration",
+                desc: "High-pressure arterial blood enters the <strong>Glomerulus</strong> (a cup-shaped cluster of capillaries inside Bowman's capsule). High pressure forces small water-soluble molecules—water, glucose, amino acids, salts, and toxic urea—out of the blood into the Bowman's Capsule as glomerular filtrate.",
+                alert: "Large protein molecules and blood cells remain in the capillaries."
+            },
+            2: {
+                title: "Step 2: Selective Reabsorption",
+                desc: "As the filtrate flows down the long coiled tubule of the nephron, useful substances that the body cannot afford to lose (including all glucose, amino acids, essential salts, and a massive portion of water) are actively reabsorbed by surrounding capillaries.",
+                alert: "Only metabolic waste and excess solutes are left behind."
+            },
+            3: {
+                title: "Step 3: Tubular Secretion & Urine Collection",
+                desc: "Any remaining wastes are actively secreted from the blood back into the tubule. The final concentrated fluid, now called **Urine**, passes into the collecting duct, travels down the ureter, is temporarily stored in the muscular bladder, and is released via the urethra.",
+                alert: "Allows the body to actively regulate water levels (osmoregulation)."
+            }
+        };
+
+        // Master Glossary terms
+        const glossaryTerms = [
+            { term: "Autotrophic", def: "A mode of nutrition where organisms synthesize their own organic food from simple inorganic raw materials like carbon dioxide and water using sunlight." },
+            { term: "Heterotrophic", def: "A mode of nutrition where organisms cannot synthesize their own food and depend directly or indirectly on green plants or other animals." },
+            { term: "Peristalsis", def: "The rhythmic, wave-like muscular contraction and relaxation of the gastrointestinal tract walls that pushes food forward." },
+            { term: "Emulsification", def: "The process of breaking down large fat globules into tiny droplets by bile salts, increasing the surface area for lipase action." },
+            { term: "Villi", def: "Microscopic, finger-like projections lining the inner walls of the small intestine that increase surface area for rapid absorption of nutrients." },
+            { term: "Respiration", def: "The biochemical process in which cells break down food molecules (like glucose) to release metabolic energy in the form of ATP." },
+            { term: "Alveoli", def: "Tiny, balloon-like air sacs at the terminal ends of bronchioles in the lungs where gas exchange ($O_2$ and $CO_2$) occurs with capillaries." },
+            { term: "Double Circulation", def: "A circulatory pathway in which blood passes through the heart twice during one complete cycle through the body (Pulmonary + Systemic)." },
+            { term: "Arteries", def: "Thick-walled, elastic blood vessels that transport oxygenated blood under high pressure away from the heart to tissues (except Pulmonary Artery)." },
+            { term: "Veins", def: "Thin-walled blood vessels containing internal valves that return deoxygenated blood to the heart at low pressure (except Pulmonary Vein)." },
+            { term: "Translocation", def: "The active, energy-requiring transport of prepared food (sucrose) and amino acids from leaves to other plant parts via phloem tissue." },
+            { term: "Transpiration Pull", def: "The physical suction force created by the evaporation of water vapor from leaf stomata, pulling water up through the xylem." },
+            { term: "Nephron", def: "The basic structural, functional, and microscopic filtration unit of the kidneys, responsible for urine formation." },
+            { term: "Glomerulus", def: "A high-pressure cluster of blood capillaries enclosed inside the Bowman's capsule of a nephron, where ultrafiltration takes place." },
+            { term: "Selective Reabsorption", def: "The reabsorption of useful molecules (glucose, amino acids, salts, and water) back into the bloodstream from glomerular filtrate." }
+        ];
+
+        // Quiz Questions
+        const quizQuestions = [
+            {
+                id: 1,
+                q: "What is the primary role of Hydrochloric Acid (HCl) in the human stomach?",
+                options: [
+                    "To emulsify large fat globules into tiny fat droplets",
+                    "To create an acidic pH necessary for the protein-digesting enzyme Pepsin to work",
+                    "To directly synthesize complex proteins into amino acids",
+                    "To prevent the stomach muscles from experiencing painful cramps"
+                ],
+                correct: 1,
+                exp: "HCl creates a strong acidic environment (pH 1.5-2) inside the stomach, which is required to activate the enzyme pepsinogen into Pepsin, and also kills ingested bacteria."
+            },
+            {
+                id: 2,
+                q: "Why do human muscle cells produce Lactic Acid during heavy physical exercise?",
+                options: [
+                    "Due to an excess of oxygen inside the mitochondria",
+                    "Because of a lack of sufficient oxygen during aerobic respiration pathways",
+                    "Because the body runs completely out of glucose storage",
+                    "Due to the action of salivary amylase entering the blood"
+                ],
+                correct: 1,
+                exp: "During heavy exercise, oxygen demand outstrips supply. Muscle cells switch to anaerobic respiration, producing lactic acid to keep glycolysis going and provide immediate ATP."
+            },
+            {
+                id: 3,
+                q: "Which blood vessels have thick, elastic walls and carry blood away from the heart?",
+                options: [
+                    "Veins",
+                    "Capillaries",
+                    "Arteries",
+                    "Ureters"
+                ],
+                correct: 2,
+                exp: "Arteries carry blood pumped directly from the heart under high pressure. Their walls are thick and elastic to withstand this pressure."
+            },
+            {
+                id: 4,
+                q: "What physical force acts as the main driver of water transport in plants during the day?",
+                options: [
+                    "Active translocation using ATP in the phloem",
+                    "Root pressure generated at the base of the stem",
+                    "Transpiration pull caused by water evaporation from leaf stomata",
+                    "Phagocytosis in the root hairs"
+                ],
+                correct: 2,
+                exp: "During the day, stomata are open. Evaporation of water (transpiration) creates a suction force called transpiration pull, which draws water upward through the xylem."
+            },
+            {
+                id: 5,
+                q: "In which part of the human nephron does selective reabsorption of glucose and amino acids occur?",
+                options: [
+                    "Inside the high-pressure Glomerulus cap",
+                    "Along the tubular part of the nephron",
+                    "Directly inside the Urinary Bladder",
+                    "Inside the collecting Ureter tubes"
+                ],
+                correct: 1,
+                exp: "Filtrate passes from Bowman's capsule into the long coiled nephron tubule, where glucose, amino acids, and water are selectively reabsorbed by surrounding blood vessels."
+            }
+        ];
+
+        // Init App state
+        let currentTab = 'overview';
+        let isCirculating = false;
+        let circulationInterval = null;
+
+        // On document ready
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            // Load components
+            inspectOrgan('mouth');
+            selectPathway('aerobic-mito');
+            updateNephronStep(1);
+            loadGlossary();
+            loadQuiz();
+        });
+
+        // Tab switcher
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(element => {
+                element.classList.add('hidden');
+            });
+            // Show active tab
+            document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+
+            // Reset navigation button states
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100";
+            });
+
+            // Set active button style
+            let themeColor = 'emerald';
+            if (tabName === 'nutrition') themeColor = 'amber';
+            if (tabName === 'respiration') themeColor = 'cyan';
+            if (tabName === 'transportation') themeColor = 'red';
+            if (tabName === 'excretion') themeColor = 'indigo';
+            if (tabName === 'quiz') themeColor = 'purple';
+            if (tabName === 'glossary') themeColor = 'teal';
+
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = `tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition bg-${themeColor}-600 text-white shadow-md shadow-${themeColor}-100`;
+            }
+
+            // Scroll page to top of main block on mobile
+            if (window.innerWidth < 1024) {
+                document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Section 1: Organ inspector
+        function inspectOrgan(organKey) {
+            // Highlight active button
+            document.querySelectorAll('.organ-btn').forEach(btn => {
+                btn.classList.remove('border-amber-400', 'bg-amber-50/20');
+            });
+            document.getElementById(`ob-${organKey}`).classList.add('border-amber-400', 'bg-amber-50/20');
+
+            // Render content
+            const d = organData[organKey];
+            document.getElementById('organ-details-box').innerHTML = `
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Digestive Pathway Step</span>
+                <h4 class="text-xl font-extrabold text-slate-900 mt-1 mb-3">${d.title}</h4>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">${d.desc}</p>
+                <div class="p-4 bg-amber-50/20 rounded-2xl border border-amber-100 text-slate-700 text-sm leading-relaxed">
+                    ${d.action}
+                </div>
+                <div class="mt-4 text-xs font-semibold text-slate-400 flex items-center space-x-1">
+                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                    <span>${d.note}</span>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Section 2: Respiration Pathway selector
+        function selectPathway(pathKey) {
+            document.querySelectorAll('.pathway-card').forEach(c => {
+                c.classList.remove('border-cyan-400', 'bg-cyan-50/10');
+            });
+            
+            let cardId = 'pw-mito';
+            if (pathKey === 'anaerobic-yeast') cardId = 'pw-yeast';
+            if (pathKey === 'anaerobic-muscle') cardId = 'pw-muscle';
+
+            document.getElementById(cardId).classList.add('border-cyan-400', 'bg-cyan-50/10');
+
+            const p = respirationData[pathKey];
+            const detailPanel = document.getElementById('pathway-details');
+            detailPanel.classList.remove('hidden');
+            
+            document.getElementById('pw-detail-title').innerText = p.title;
+            document.getElementById('pw-detail-desc').innerHTML = `${p.desc}<br><br><span class="text-cyan-300 font-bold text-xs">${p.site}</span>`;
+        }
+
+        // Section 3: Double Circulation simulation toggle
+        function toggleCirculationAnimation() {
+            const lines = [
+                document.getElementById('flow-body-to-heart'),
+                document.getElementById('flow-heart-to-lungs'),
+                document.getElementById('flow-lungs-to-heart'),
+                document.getElementById('flow-heart-to-body')
+            ];
+
+            const btnText = document.getElementById('btn-circ-text');
+
+            if (isCirculating) {
+                // Stop Animation
+                isCirculating = false;
+                btnText.innerText = "Simulate Blood Flow";
+                clearInterval(circulationInterval);
+                lines.forEach(line => {
+                    line.removeAttribute('stroke-dashoffset');
+                });
+            } else {
+                // Start Animation
+                isCirculating = true;
+                btnText.innerText = "Stop Simulation";
+                let offset = 0;
+                circulationInterval = setInterval(() => {
+                    offset -= 1;
+                    lines.forEach(line => {
+                        line.setAttribute('stroke-dashoffset', offset);
+                    });
+                }, 40);
+            }
+        }
+
+        // Section 4: Nephron slider update
+        function updateNephronStep(val) {
+            const data = nephronData[val];
+            const panel = document.getElementById('nephron-info-panel');
+            
+            let stepBadgeColor = 'bg-blue-100 text-blue-800 border-blue-200';
+            if (val == 2) stepBadgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            if (val == 3) stepBadgeColor = 'bg-indigo-100 text-indigo-800 border-indigo-200';
+
+            panel.innerHTML = `
+                <div>
+                    <div class="flex items-center space-x-2 mb-2">
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border ${stepBadgeColor}">
+                            ${data.title.split(':')[0]}
+                        </span>
+                    </div>
+                    <h5 class="text-base font-extrabold text-slate-900 mb-2">${data.title}</h5>
+                    <p class="text-slate-600 text-sm leading-relaxed">${data.desc}</p>
+                </div>
+                <div class="mt-4 p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-900 flex items-start space-x-2">
+                    <i data-lucide="help-circle" class="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0"></i>
+                    <span><strong>Exam Insight:</strong> ${data.alert}</span>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Section 5: Glossary load & filter
+        function loadGlossary() {
+            const container = document.getElementById('glossary-container');
+            container.innerHTML = '';
+            
+            glossaryTerms.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-1 hover:bg-white hover:shadow-sm transition glossary-item";
+                card.innerHTML = `
+                    <h4 class="font-extrabold text-slate-950 text-sm glossary-term">${item.term}</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">${item.def}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterGlossary() {
+            const query = document.getElementById('glossary-search').value.toLowerCase();
+            const items = document.querySelectorAll('.glossary-item');
+
+            items.forEach(item => {
+                const term = item.querySelector('.glossary-term').innerText.toLowerCase();
+                if (term.includes(query)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Section 6: Quiz load and grade
+        function loadQuiz() {
+            const container = document.getElementById('quiz-content');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const qBlock = document.createElement('div');
+                qBlock.className = "bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm relative";
+                qBlock.id = `quiz-q-${q.id}`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    optionsHTML += `
+                        <label class="flex items-start space-x-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="question-${q.id}" value="${optIdx}" class="mt-1 accent-purple-600">
+                            <span class="text-sm text-slate-600">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                qBlock.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">Question ${idx + 1}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base leading-snug">${q.q}</h4>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${optionsHTML}
+                    </div>
+                    <!-- Feedback box hidden by default -->
+                    <div id="feedback-${q.id}" class="hidden p-4 rounded-xl text-xs space-y-1"></div>
+                `;
+                container.appendChild(qBlock);
+            });
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="question-${q.id}"]:checked`);
+                const feedbackBox = document.getElementById(`feedback-${q.id}`);
+                
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-red-50', 'text-red-900', 'border-red-200');
+
+                if (selected) {
+                    answeredCount++;
+                    const val = parseInt(selected.value);
+                    if (val === q.correct) {
+                        score++;
+                        feedbackBox.className = "p-4 rounded-xl text-xs space-y-1 bg-emerald-50 text-emerald-900 border border-emerald-200 mt-3";
+                        feedbackBox.innerHTML = `
+                            <p class="font-bold flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> Correct!</p>
+                            <p class="opacity-90">${q.exp}</p>
+                        `;
+                    } else {
+                        feedbackBox.className = "p-4 rounded-xl text-xs space-y-1 bg-red-50 text-red-900 border border-red-200 mt-3";
+                        feedbackBox.innerHTML = `
+                            <p class="font-bold flex items-center gap-1"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Incorrect</p>
+                            <p class="opacity-95"><strong>Correct Answer:</strong> ${q.options[q.correct]}</p>
+                            <p class="opacity-80 mt-1">${q.exp}</p>
+                        `;
+                    }
+                } else {
+                    // Unanswered
+                    feedbackBox.className = "p-4 rounded-xl text-xs space-y-1 bg-amber-50 text-amber-900 border border-amber-200 mt-3";
+                    feedbackBox.innerHTML = `
+                        <p class="font-bold flex items-center gap-1"><i data-lucide="info" class="w-4 h-4"></i> Unanswered</p>
+                        <p class="opacity-85">Please select an option to receive a grade for this question.</p>
+                    `;
+                }
+                feedbackBox.classList.remove('hidden');
+            });
+
+            // Update scores
+            document.getElementById('quiz-score-display').innerText = `${score} / ${quizQuestions.length}`;
+            
+            // Show badge
+            if(answeredCount === quizQuestions.length) {
+                document.getElementById('quiz-badge').classList.remove('hidden');
+            }
+
+            lucide.createIcons();
+            
+            // Scroll to the top of the quiz page to show score
+            document.getElementById('sec-quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reset system
+        function resetLearningProgress() {
+            // Uncheck radios
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            // Hide feedbacks
+            document.querySelectorAll('[id^="feedback-"]').forEach(f => f.classList.add('hidden'));
+            // Hide badge
+            document.getElementById('quiz-badge').classList.add('hidden');
+            // Reset score displays
+            document.getElementById('quiz-score-display').innerText = "0 / 0";
+            // Set slider to 1
+            document.getElementById('nephron-range').value = 1;
+            updateNephronStep(1);
+            // Alert user visually
+            alertMessage("Progress reset. All quiz selections and modules have been cleared!");
+        }
+
+        function alertMessage(msg) {
+            const banner = document.createElement('div');
+            banner.className = "fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg z-50 flex items-center space-x-2 transition transform translate-y-20";
+            banner.innerHTML = `
+                <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i>
+                <span>${msg}</span>
+            `;
+            document.body.appendChild(banner);
+            lucide.createIcons();
+            
+            // Animate up
+            setTimeout(() => {
+                banner.className = "fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg z-50 flex items-center space-x-2 transition transform translate-y-0";
+            }, 100);
+
+            // Animate out
+            setTimeout(() => {
+                banner.className = "fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg z-50 flex items-center space-x-2 transition transform translate-y-20 opacity-0";
+                setTimeout(() => banner.remove(), 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
+```
